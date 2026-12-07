@@ -15,189 +15,47 @@
             --text-light: #7A6A62;
             --accent: #FAEDCD;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: 'Nunito', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-
-        header {
-            background: var(--card-bg);
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
+        body { font-family: 'Nunito', sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+        header { background: var(--card-bg); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
         .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); }
         .logo span { font-size: 1.8rem; }
-
-        .cart-btn {
-            background: var(--accent);
-            border: none;
-            padding: 10px 20px;
-            border-radius: 50px;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 1rem;
-            color: var(--text-main);
-            transition: 0.3s;
-        }
+        .cart-btn { background: var(--accent); border: none; padding: 10px 20px; border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 1rem; color: var(--text-main); transition: 0.3s; }
         .cart-btn:hover { background: var(--primary); color: white; }
-
-        .hero {
-            text-align: center;
-            padding: 60px 20px;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--bg-color) 100%);
-        }
+        .hero { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, var(--accent) 0%, var(--bg-color) 100%); }
         .hero h1 { font-size: 2.5rem; margin-bottom: 15px; color: var(--primary-dark); }
         .hero p { font-size: 1.2rem; color: var(--text-light); max-width: 600px; margin: 0 auto 30px; }
-        .hero-btn {
-            background: var(--primary);
-            color: white;
-            padding: 15px 35px;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            transition: 0.3s;
-        }
+        .hero-btn { background: var(--primary); color: white; padding: 15px 35px; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; transition: 0.3s; }
         .hero-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
-
         .section-title { text-align: center; font-size: 2rem; margin: 50px 0 30px; color: var(--primary-dark); }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-            padding: 0 5% 50px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .product-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: 0.3s;
-        }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; padding: 0 5% 50px; max-width: 1200px; margin: 0 auto; }
+        .product-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; }
         .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-
-        .product-img {
-            width: 100%;
-            height: 250px;
-            background-color: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 5rem;
-        }
-
+        .product-img { width: 100%; height: 250px; background-color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 5rem; }
         .product-info { padding: 20px; }
         .product-info h3 { font-size: 1.2rem; margin-bottom: 8px; }
         .product-info .price { font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 15px; }
-        
-        .add-to-cart {
-            width: 100%;
-            padding: 12px;
-            background: var(--text-main);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+        .add-to-cart { width: 100%; padding: 12px; background: var(--text-main); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.3s; }
         .add-to-cart:hover { background: var(--primary); }
-
-        footer {
-            background: var(--text-main);
-            color: white;
-            text-align: center;
-            padding: 40px 20px;
-            margin-top: 50px;
-        }
+        footer { background: var(--text-main); color: white; text-align: center; padding: 40px 20px; margin-top: 50px; }
         footer a { color: var(--primary); text-decoration: none; font-weight: 700; }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 200;
-            justify-content: center;
-            align-items: center;
-        }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 200; justify-content: center; align-items: center; }
         .modal.active { display: flex; }
-        .modal-content {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            width: 90%;
-            max-width: 500px;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
+        .modal-content { background: white; padding: 30px; border-radius: 20px; width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto; }
         .close-modal { float: right; font-size: 1.5rem; cursor: pointer; }
         .cart-item { display: flex; justify-content: space-between; margin: 15px 0; border-bottom: 1px solid #eee; padding-bottom: 10px;}
-        
         .form-group { margin-bottom: 20px; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-family: 'Nunito', sans-serif;
-        }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 10px; font-size: 1rem; font-family: 'Nunito', sans-serif; }
         .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
-        
-        .checkout-btn {
-            width: 100%;
-            padding: 15px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: 0.3s;
-        }
+        .checkout-btn { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 20px; transition: 0.3s; }
         .checkout-btn:hover { background: var(--primary-dark); }
         .checkout-btn:disabled { background: #ccc; cursor: not-allowed; }
-
-        .thank-you {
-            display: none;
-            text-align: center;
-            padding: 60px 20px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
+        .thank-you { display: none; text-align: center; padding: 60px 20px; max-width: 600px; margin: 0 auto; }
         .thank-you.active { display: block; }
         .thank-you h2 { font-size: 2rem; color: var(--primary-dark); margin-bottom: 20px; }
         .thank-you .emoji { font-size: 5rem; margin-bottom: 20px; }
-
-        .bonus-checkbox {
-            background: var(--accent);
-            padding: 15px;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
+        .bonus-checkbox { background: var(--accent); padding: 15px; border-radius: 10px; margin: 20px 0; }
         .bonus-checkbox label { display: flex; align-items: center; cursor: pointer; }
         .bonus-checkbox input { margin-right: 10px; width: 20px; height: 20px; }
     </style>
@@ -215,7 +73,6 @@
             <p>Одежда и аксессуары, которые подарят тебе тепло и улыбку. Сделано с любовью для наших подписчиков!</p>
             <a href="#products" class="hero-btn">Смотреть коллекцию</a>
         </section>
-
         <h2 class="section-title" id="products">Наши хиты</h2>
         <div class="products-grid" id="products-grid"></div>
     </main>
@@ -293,6 +150,15 @@
         ];
 
         let cart = [];
+
+        // Прогрев функции Telegram при загрузке страницы
+        window.addEventListener('load', () => {
+            fetch('/api/telegram', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: '' })
+            }).catch(() => {});
+        });
 
         const grid = document.getElementById('products-grid');
         products.forEach(p => {
@@ -398,10 +264,12 @@ ${orderDetails}
 
 ${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`;
 
+            // Отправка в Telegram с увеличенным таймаутом
+            let telegramOk = false;
             try {
                 const ctrl = new AbortController();
-                const timer = setTimeout(() => ctrl.abort(), 10000);
-                await fetch('/api/telegram', {
+                const timer = setTimeout(() => ctrl.abort(), 30000);
+                const res = await fetch('/api/telegram', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ message: telegramMessage }),
@@ -409,6 +277,14 @@ ${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`;
                 });
                 clearTimeout(timer);
                 
+                if (res.status === 200) {
+                    telegramOk = true;
+                }
+            } catch (e) {
+                console.error('Telegram error:', e);
+            }
+
+            if (telegramOk) {
                 closeCheckout();
                 document.getElementById('main-content').style.display = 'none';
                 document.querySelector('header').style.display = 'none';
@@ -416,13 +292,12 @@ ${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`;
                 cart = [];
                 document.getElementById('cart-count').innerText = '0';
                 document.getElementById('checkout-form').reset();
-            } catch (e) {
+            } else {
                 alert('Не удалось отправить заказ. Напиши нам в Инстаграм @ALEXANDER_VYAKIN');
-                console.error('Telegram error:', e);
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerText = 'Отправить заказ';
             }
+
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'Отправить заказ';
         }
     </script>
 </body>
