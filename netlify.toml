@@ -5,8 +5,3 @@
   from = "/api/telegram"
   to = "/.netlify/functions/telegram"
   status = 200
-
-[[redirects]]
-  from = "/api/send-email"
-  to = "/.netlify/functions/send-email"
-  status = 200
