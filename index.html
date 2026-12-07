@@ -14,7 +14,6 @@
             --text-main: #4A3B32;
             --text-light: #7A6A62;
             --accent: #FAEDCD;
-            --success: #4CAF50;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -402,31 +401,36 @@ ${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`;
             let emailOk = false;
             let telegramOk = false;
 
-            // 1. Письмо на manyabear.ru@gmail.com через серверную функцию
+            // 1. Письмо на почту через FormSubmit (работает в РФ!)
             try {
                 const ctrl = new AbortController();
-                const timer = setTimeout(() => ctrl.abort(), 10000);
-                const res = await fetch('/api/send-email', {
+                const timer = setTimeout(() => ctrl.abort(), 15000);
+                const res = await fetch('https://formsubmit.co/ajax/manyabear.ru@gmail.com', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
                     body: JSON.stringify({
-                        params: {
-                            to_email: 'manyabear.ru@gmail.com',
-                            to_name: 'Владелец магазина',
-                            order_details: `Заказ от: ${name}\nТелефон: ${phone}\nEmail клиента: ${email}\nАдрес: ${address}\n\nТовары:\n${orderDetails}${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`,
-                            total: total
-                        }
+                        name: name,
+                        phone: phone,
+                        email: email,
+                        address: address,
+                        order: orderDetails,
+                        total: total + ' ₽',
+                        wantCard: wantCard ? 'Да 🎁' : 'Нет',
+                        _subject: `🛍️ Новый заказ от ${name} на ${total}₽`,
+                        _template: 'table'
                     }),
                     signal: ctrl.signal
                 });
                 clearTimeout(timer);
-                const result = await res.json();
-                emailOk = result.ok === true;
+                if (res.ok) emailOk = true;
             } catch (e) {
-                console.error('Email error:', e);
+                console.error('FormSubmit error:', e);
             }
 
-            // 2. Telegram через серверную функцию
+            // 2. Telegram через Netlify Function
             try {
                 const ctrl = new AbortController();
                 const timer = setTimeout(() => ctrl.abort(), 10000);
@@ -439,7 +443,7 @@ ${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`;
                 clearTimeout(timer);
                 telegramOk = true;
             } catch (e) {
-                console.log('Telegram error:', e);
+                console.error('Telegram error:', e);
             }
 
             if (emailOk || telegramOk) {
