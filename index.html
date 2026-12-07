@@ -454,12 +454,12 @@ ${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`;
             let emailOk = false;
             let telegramOk = false;
 
-            // 1. Письмо клиенту через EmailJS (независимо от Telegram)
+            // 1. Письмо владельцу магазина на manyabear.ru@gmail.com
             try {
                 await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-                    to_email: email,
-                    to_name: name,
-                    order_details: orderDetails,
+                    to_email: 'manyabear.ru@gmail.com',
+                    to_name: 'Владелец магазина',
+                    order_details: `Заказ от: ${name}\nТелефон: ${phone}\nEmail клиента: ${email}\nАдрес: ${address}\n\nТовары:\n${orderDetails}${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`,
                     total: total
                 });
                 emailOk = true;
@@ -467,7 +467,7 @@ ${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`;
                 console.error('EmailJS error:', e);
             }
 
-            // 2. Telegram через Netlify Function (с таймаутом, чтобы не зависнуть)
+            // 2. Telegram через Netlify Function (с таймаутом)
             try {
                 const ctrl = new AbortController();
                 const timer = setTimeout(() => ctrl.abort(), 8000);
