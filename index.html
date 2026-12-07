@@ -156,7 +156,7 @@
             fetch('/api/telegram', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: '' })
+                body: JSON.stringify({ message: 'ping' })
             }).catch(() => {});
         });
 
@@ -264,18 +264,14 @@ ${orderDetails}
 
 ${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`;
 
-            // Отправка в Telegram с увеличенным таймаутом
+            // Отправка в Telegram
             let telegramOk = false;
             try {
-                const ctrl = new AbortController();
-                const timer = setTimeout(() => ctrl.abort(), 30000);
                 const res = await fetch('/api/telegram', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: telegramMessage }),
-                    signal: ctrl.signal
+                    body: JSON.stringify({ message: telegramMessage })
                 });
-                clearTimeout(timer);
                 
                 if (res.status === 200) {
                     telegramOk = true;
