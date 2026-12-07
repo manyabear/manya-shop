@@ -28,13 +28,15 @@ exports.handler = async function (event) {
     return { statusCode: 400, headers, body: JSON.stringify({ error: 'Bad JSON' }) };
   }
 
-  // Отправляем в Telegram БЕЗ ожидания ответа (fire and forget)
-  fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: chatId, text: data.message })
-  }).catch(err => console.error('Telegram send error:', err));
-
-  // Сразу возвращаем успех
-  return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text: data.message })
+    });
+    const result = await res.json();
+    return { statusCode: 200, headers, body: JSON.stringify({ ok: result.ok }) };
+  } catch (e) {
+    return { statusCode: 500, headers, body: JSON.stringify({ error: e.message }) };
+  }
 };
