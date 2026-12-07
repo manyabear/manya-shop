@@ -398,39 +398,6 @@ ${orderDetails}
 
 ${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`;
 
-            let emailOk = false;
-            let telegramOk = false;
-
-            // 1. Письмо на почту через FormSubmit (работает в РФ!)
-            try {
-                const ctrl = new AbortController();
-                const timer = setTimeout(() => ctrl.abort(), 15000);
-                const res = await fetch('https://formsubmit.co/ajax/manyabear.ru@gmail.com', {
-                    method: 'POST',
-                    headers: { 
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        name: name,
-                        phone: phone,
-                        email: email,
-                        address: address,
-                        order: orderDetails,
-                        total: total + ' ₽',
-                        wantCard: wantCard ? 'Да 🎁' : 'Нет',
-                        _subject: `🛍️ Новый заказ от ${name} на ${total}₽`,
-                        _template: 'table'
-                    }),
-                    signal: ctrl.signal
-                });
-                clearTimeout(timer);
-                if (res.ok) emailOk = true;
-            } catch (e) {
-                console.error('FormSubmit error:', e);
-            }
-
-            // 2. Telegram через Netlify Function
             try {
                 const ctrl = new AbortController();
                 const timer = setTimeout(() => ctrl.abort(), 10000);
@@ -441,12 +408,7 @@ ${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`;
                     signal: ctrl.signal
                 });
                 clearTimeout(timer);
-                telegramOk = true;
-            } catch (e) {
-                console.error('Telegram error:', e);
-            }
-
-            if (emailOk || telegramOk) {
+                
                 closeCheckout();
                 document.getElementById('main-content').style.display = 'none';
                 document.querySelector('header').style.display = 'none';
@@ -454,12 +416,13 @@ ${wantCard ? '🎁 Открытка от Мани: ДА' : ''}`;
                 cart = [];
                 document.getElementById('cart-count').innerText = '0';
                 document.getElementById('checkout-form').reset();
-            } else {
+            } catch (e) {
                 alert('Не удалось отправить заказ. Напиши нам в Инстаграм @ALEXANDER_VYAKIN');
+                console.error('Telegram error:', e);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Отправить заказ';
             }
-
-            submitBtn.disabled = false;
-            submitBtn.innerText = 'Отправить заказ';
         }
     </script>
 </body>
